@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Study</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #e6edf3; font: 14px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  #wrap { display: flex; flex-direction: column; height: 100%; }
+  #game { flex: 1 1 auto; width: 100%; display: block; cursor: crosshair; }
+  #hud { flex: 0 0 auto; padding: 10px 16px 14px; border-top: 1px solid #1e2833; display: flex; flex-direction: column; gap: 6px; }
+  #log { color: #cfd8e3; min-height: 4.5em; max-height: 4.5em; overflow: hidden; }
+  #inventory { color: #d8c07a; white-space: nowrap; }
+  #inventory::before { content: "inventory: "; color: #8b98a9; }
+  #keypad { position: fixed; inset: 0; margin: auto; width: 240px; height: 320px; background: #121821; border: 1px solid #2a3444; border-radius: 12px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #keypad[hidden] { display: none; }
+  #keypad button { font: 18px ui-monospace, monospace; background: #1b2230; color: #e6edf3; border: 1px solid #2a3444; border-radius: 8px; padding: 10px 0; cursor: pointer; }
+  #keypad button:hover { background: #243044; }
+  #pad-close { grid-column: 1 / -1; font-size: 13px; }
+  #won { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); background: #12351d; border: 1px solid #2ea043; color: #7ee787; padding: 8px 16px; border-radius: 8px; }
+  #won[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" aria-label="The Study: an escape room. Click the objects to examine them, find the code, and open the door."></canvas>
+  <div id="hud">
+    <p id="log" role="status" aria-live="polite"></p>
+    <span id="inventory"></span>
+  </div>
+</div>
+<div id="keypad" hidden>
+  <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+  <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+  <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+  <button data-digit="0">0</button><button id="pad-close" type="button">close</button>
+</div>
+<div id="won" hidden>The door is open: you are out.</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
